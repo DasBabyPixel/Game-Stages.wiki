@@ -1,6 +1,7 @@
 # A few tips to begin
 
  - Use VSCode with the ProbeJS extension for autocomplete
+ - All operations not documented here are considered internal. Sometimes auto-complete will expose some operations, do not use them.
  - Events can be destructured into their own methods using `destructurable`.
 This makes code and registration easier and more readable.
 
@@ -76,6 +77,8 @@ items("#minecraft:logs")
 
 // @-prefix to reference a mod
 items("@minecraft")
+
+// NOTE: Other Collection types can be used as an input. The collections will be unioned in this case.
 ```
 
 ## event.fluids
@@ -91,6 +94,7 @@ fluids(fluids(fluids("water")))
 
 fluids("water", "lava")
 fluids(fluids("water"), fluids("lava"))
+fluids("water").union(fluids("lava")
 // .-prefix to explicitly reference an fluid. Equivalent to above
 fluids(".water", ".lava")
 
@@ -99,6 +103,8 @@ fluids("#c:gaseous")
 
 // @-prefix to reference a mod
 fluids("@minecraft")
+
+// NOTE: Other Collection types can be used as an input. The collections will be unioned in this case.
 ```
 
 ## event.mods
@@ -116,4 +122,30 @@ items("@" + inputs).union(fluids("@" + inputs))
 ```
 
 ## event.restrictItems
+Restrict items behind a predicate. Valid inputs for items are the same as for `event.items`.
+Other types in the inputs, like fluids, are ignored.
+
+```js
 ItemRestrictionEntry restrictItems(RestrictionPredicate predicate, ItemsContainer... items)
+
+// Restrict stone and iron_ingot, water is ignored
+restrictItems(items("stone"), "iron_ingot", fluids("water"))
+```
+
+## event.restrictFluids
+Restrict fluids behind a predicate. Valid inputs for fluids are the same as for `event.fluids`.
+Other types in the inputs, like items, are ignored
+```js
+FluidRestrictionEntry restrictFluids(RestrictionPredicate predicate, FluidsContainer... fluids)
+
+// Restrict water and lava, stone is ignored
+restrictFluids(fluids("water"), "lava", items("stone"))
+```
+
+# GameStage and RestrictionPredicate
+GameStage extends RestrictionPredicate.
+A RestrictionPredicate has following operations, allowing composite RestrictionPredicates:
+```js
+predicate1.and(predicate2) // requires both predicates to be true
+predicate1.or(predicate2) // requires at least one predicate to be true
+```
