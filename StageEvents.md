@@ -24,7 +24,9 @@ StageEvents.register(event => {
 })
 ```
 Snippet:
-`const { mods, items, fluids, registerStage, restrictItems, restrictFluids } = destructurable(event)`
+```js
+const { mods, items, fluids, registerStage, restrictItems, restrictFluids } = destructurable(event)
+```
 
 
 # StageEvents.register
