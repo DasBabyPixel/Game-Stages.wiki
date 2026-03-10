@@ -1,7 +1,6 @@
 # A few tips to begin
 
  - Use VSCode with the ProbeJS extension for autocomplete
-
  - Events can be destructured into their own methods using `destructurable`.
 This makes code and registration easier and more readable.
 
