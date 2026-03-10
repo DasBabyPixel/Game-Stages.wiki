@@ -56,9 +56,9 @@ GameStage registerStage(String name)
 ```
 
 ## event.items
-Creates an `ItemCollection` from the given inputs
+Creates an `Collection` from the given inputs
 ```js
-ItemCollection items(ItemsContainer... inputs)
+Collection items(ItemsContainer... inputs)
 
 items("stone_axe")
 items("minecraft:stone_axe")
@@ -82,9 +82,9 @@ items("@minecraft")
 ```
 
 ## event.fluids
-Creates a `FluidCollection` from the given inputs
+Creates a `Collection` from the given inputs
 ```js
-FluidCollection fluids(FluidsContainer... inputs)
+Collection fluids(FluidsContainer... inputs)
 
 fluids("water")
 fluids("minecraft:water")
@@ -148,4 +148,11 @@ A RestrictionPredicate has following operations, allowing composite RestrictionP
 ```js
 predicate1.and(predicate2) // requires both predicates to be true
 predicate1.or(predicate2) // requires at least one predicate to be true
+```
+
+# Collections
+```js
+let combined = collection1.union(collection2, collection3, ...) // Combines all collections. The returned collection contains all elements
+let combined = collection1.only(collection2, collection3, ...) // Filters collection1 to only contain elements in the argument collections
+let combined = collection1.except(collection2, ...) // Filters collection1 to not contain elements in the argument collections
 ```
