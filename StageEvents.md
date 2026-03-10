@@ -155,6 +155,8 @@ predicate1.or(predicate2) // requires at least one predicate to be true
 ```
 
 # Collections
+Collections can contain elements of different types.
+
 ```js
 // Combines all collections. The returned collection contains all elements
 let combined = collection1.union(collection2, ...)
