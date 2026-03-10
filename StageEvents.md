@@ -51,5 +51,5 @@ StageEvents.register(event => {
 ## event.registerStage
 
 ```js
-GameStage registerStage(string name)
+GameStage registerStage(String name)
 ```
