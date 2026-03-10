@@ -1,9 +1,31 @@
 # A few tips to begin
 
+Events can be destructured into their own methods using `destructurable`.
+This makes code and registration easier and more readable.
+
+```js
+StageEvents.register(event => {
+    let logs_no_oak = event.items("#minecraft:logs").except(event.items("minecraft:oak_log"))
+    let arrows = event.items("#minecraft:arrows")
+    let axes = event.items("#minecraft:axes")
+    let mc_fluids = event.fluids("@minecraft")
+})
+```
+becomes
+```js
+StageEvents.register(event => {
+    const { items, fluids } = destructurable(event)
+    let logs_no_oak = items("#minecraft:logs").except(items("minecraft:oak_log"))
+    let arrows = items("#minecraft:arrows")
+    let axes = items("#minecraft:axes")
+    let mc_fluids = fluids("@minecraft")
+})
+```
+
+
 # StageEvents.register
 
 ```js
-
 StageEvents.register(event => {
     const { mods, items, fluids, registerStage, restrictItems, restrictFluids } = destructurable(event);
 
