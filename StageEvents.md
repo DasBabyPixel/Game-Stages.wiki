@@ -61,6 +61,9 @@ ItemCollection items(ItemsContainer... inputs)
 
 items("stone_axe")
 items("minecraft:stone_axe")
+// An ItemCollection can be used as an input
+items(items("stone_axe"))
+items(items(items("stone_axe")))
 
 items("stone_axe", "stone_shovel")
 items(items("stone_axe"), items("stone_shovel"))
