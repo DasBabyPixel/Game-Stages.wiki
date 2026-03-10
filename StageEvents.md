@@ -76,3 +76,40 @@ items("#minecraft:logs")
 // @-prefix to reference a mod
 items("@minecraft")
 ```
+
+## event.fluids
+Creates a `FluidCollection` from the given inputs
+```js
+FluidCollection fluids(FluidsContainer... inputs)
+
+fluids("water")
+fluids("minecraft:water")
+// A FluidCollection can be used as an input
+fluids(fluids("water"))
+fluids(fluids(fluids("water")))
+
+fluids("water", "lava")
+fluids(fluids("water"), fluids("lava"))
+// .-prefix to explicitly reference an fluid. Equivalent to above
+fluids(".water", ".lava")
+
+// #-prefix to reference a tag
+fluids("#c:gaseous")
+
+// @-prefix to reference a mod
+fluids("@minecraft")
+```
+
+## event.mods
+Creates a Collection for the given mods.
+
+```js
+Collection mods(ModInputs)
+
+mods("minecraft")
+mods("minecraft", "botania")
+```
+The returned Collection will be the same as
+```js
+items("@" + inputs).union(fluids("@" + inputs))
+```
