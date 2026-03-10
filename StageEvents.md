@@ -47,3 +47,5 @@ StageEvents.register(event => {
     restrictFluids(iron_age, fluids("@minecraft"))
 })
 ```
+
+## StageEvents.register.items
