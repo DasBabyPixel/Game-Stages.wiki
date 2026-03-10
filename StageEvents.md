@@ -67,6 +67,7 @@ items(items(items("stone_axe")))
 
 items("stone_axe", "stone_shovel")
 items(items("stone_axe"), items("stone_shovel"))
+items("stone_axe").union(items("stone_shovel")
 // .-prefix to explicitly reference an item. Equivalent to above
 items(".stone_axe", ".stone_shovel")
 
@@ -104,7 +105,7 @@ fluids("@minecraft")
 Creates a Collection for the given mods.
 
 ```js
-Collection mods(ModInputs)
+Collection mods(ModContainer... mods)
 
 mods("minecraft")
 mods("minecraft", "botania")
@@ -113,3 +114,6 @@ The returned Collection will be the same as
 ```js
 items("@" + inputs).union(fluids("@" + inputs))
 ```
+
+## event.restrictItems
+ItemRestrictionEntry restrictItems(RestrictionPredicate predicate, ItemsContainer... items)
