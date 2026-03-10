@@ -55,5 +55,21 @@ GameStage registerStage(String name)
 ```
 
 ## event.items
-Creates an `ItemCollection`{:.language-clojure .highlight}
+Creates an `ItemCollection` from the given inputs
+```js
+ItemCollection items(ItemsContainer... inputs)
 
+items("stone_axe")
+items("minecraft:stone_axe")
+
+items("stone_axe", "stone_shovel")
+items(items("stone_axe"), items("stone_shovel"))
+// .-prefix to explicitly reference an item. Equivalent to above
+items(".stone_axe", ".stone_shovel")
+
+// #-prefix to reference a tag
+items("#minecraft:logs")
+
+// @-prefix to reference a mod
+items("@minecraft")
+```
