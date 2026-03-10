@@ -48,4 +48,8 @@ StageEvents.register(event => {
 })
 ```
 
-## StageEvents.register.items
+## event.registerStage
+
+```js
+GameStage registerStage(string name)
+```
