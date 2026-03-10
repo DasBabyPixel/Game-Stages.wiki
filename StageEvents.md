@@ -152,7 +152,12 @@ predicate1.or(predicate2) // requires at least one predicate to be true
 
 # Collections
 ```js
-let combined = collection1.union(collection2, collection3, ...) // Combines all collections. The returned collection contains all elements
-let combined = collection1.only(collection2, collection3, ...) // Filters collection1 to only contain elements in the argument collections
-let combined = collection1.except(collection2, ...) // Filters collection1 to not contain elements in the argument collections
+// Combines all collections. The returned collection contains all elements
+let combined = collection1.union(collection2, collection3, ...)
+
+// Filters collection1 to only contain elements in the argument collections
+let combined = collection1.only(collection2, collection3, ...)
+
+// Filters collection1 to not contain elements in the argument collections
+let combined = collection1.except(collection2, ...)
 ```
