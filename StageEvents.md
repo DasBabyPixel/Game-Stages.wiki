@@ -49,7 +49,11 @@ StageEvents.register(event => {
 ```
 
 ## event.registerStage
-
+Registers a game stage. Only call once and remember the result to restrict content.
 ```js
 GameStage registerStage(String name)
 ```
+
+## event.items
+Creates an `ItemCollection`{:.language-clojure .highlight}
+
