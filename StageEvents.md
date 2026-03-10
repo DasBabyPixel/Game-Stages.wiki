@@ -1,3 +1,5 @@
+# A few tips to begin
+
 # StageEvents.register
 
 ```js
