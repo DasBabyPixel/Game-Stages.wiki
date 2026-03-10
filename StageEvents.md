@@ -26,6 +26,10 @@ StageEvents.register(event => {
 
 # StageEvents.register
 
+This is the main entrypoint where you are supposed to register stages.
+
+Any operations on the `event` object are only valid within the event call. Storing the event object is not recommended and will result in undefined behavior or crashes. For complex projects it is strongly recommended to write helper functions in your KubeJS scripts.
+
 ```js
 StageEvents.register(event => {
     const { mods, items, fluids, registerStage, restrictItems, restrictFluids } = destructurable(event);
@@ -41,6 +45,5 @@ StageEvents.register(event => {
     let mclogs = items("#minecraft:logs").only(mods("minecraft"))
     restrictItems(stone_age, ms.except(mclogs))
     restrictFluids(iron_age, fluids("@minecraft"))
-
 })
 ```
