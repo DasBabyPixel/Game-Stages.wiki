@@ -23,6 +23,8 @@ StageEvents.register(event => {
     let mc_fluids = fluids("@minecraft")
 })
 ```
+Snippet:
+`const { mods, items, fluids, registerStage, restrictItems, restrictFluids } = destructurable(event)`
 
 
 # StageEvents.register
