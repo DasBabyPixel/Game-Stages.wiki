@@ -25,7 +25,16 @@ StageEvents.register(event => {
 ```
 Snippet:
 ```js
-const { mods, items, fluids, registerStage, restrictItems, restrictFluids } = destructurable(event)
+const { 
+    mods, 
+    items, 
+    fluids, 
+    recipes, 
+    registerStage, 
+    restrictItems, 
+    restrictFluids, 
+    restrictRecipes 
+} = destructurable(event)
 ```
 
 
@@ -111,6 +120,26 @@ fluids("@minecraft")
 // NOTE: Other Collection types can be used as an input. The collections will be unioned in this case.
 ```
 
+## event.recipes
+```js
+Collection recipes(RecipesContainer... inputs)
+
+recipes("oak_planks")
+recipes("minecraft:oak_planks")
+// A RecipeCollection can be used as an input
+recipes(recipes("oak_planks"))
+recipes(recipes(recipes("oak_planks")))
+
+recipes("oak_planks", "spruce_planks")
+recipes(recipes("oak_planks"), recipes("spruce_planks"))
+recipes("oak_planks").union(recipes("spruce_planks")
+// .-prefix to explicitly reference a recipe. Equivalent to above
+recipes(".oak_planks", ".spruce_planks")
+
+// @-prefix to reference a mod
+recipes("@minecraft")
+```
+
 ## event.mods
 Creates a Collection for the given mods.
 
@@ -144,6 +173,16 @@ FluidRestrictionEntry restrictFluids(RestrictionPredicate predicate, FluidsConta
 
 // Restrict water and lava, stone is ignored
 restrictFluids(fluids("water"), "lava", items("stone"))
+```
+
+## event.restrictRecipes
+Restrict recipes behind a predicate. Valid inputs for recipes are the same as for `event.recipes`.
+Other types in the inputs, like items or fluids, are ignored
+```js
+RecipeRestrictionEntry restrictRecipes(RestrictionPredicate predicate, RecipesContainer... recipes)
+
+// Restrict oak_planks and spruce_planks, lava is ignored
+restrictRecipes(recipes("oak_planks"), "spruce_planks", fluids("lava"))
 ```
 
 # GameStage and RestrictionPredicate
