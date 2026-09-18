@@ -1,4 +1,30 @@
 
+## event.items
+Creates an `Collection` from the given inputs
+```js
+Collection items(ItemsContainer... inputs)
+
+items("stone_axe")
+items("minecraft:stone_axe")
+// An ItemCollection can be used as an input
+items(items("stone_axe"))
+items(items(items("stone_axe")))
+
+items("stone_axe", "stone_shovel")
+items(items("stone_axe"), items("stone_shovel"))
+items("stone_axe").union(items("stone_shovel")
+// .-prefix to explicitly reference an item. Equivalent to above
+items(".stone_axe", ".stone_shovel")
+
+// #-prefix to reference a tag
+items("#minecraft:logs")
+
+// @-prefix to reference a mod
+items("@minecraft")
+
+// NOTE: Other Collection types can be used as an input. The collections will be unioned in this case.
+```
+
 ## ItemRestrictionSettings
 ```js
 settings.hiddenName = "builtin:default" // default hidden name
