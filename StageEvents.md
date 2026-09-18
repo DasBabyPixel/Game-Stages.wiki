@@ -33,7 +33,7 @@ ItemStackRestrictionEntry registerItemStackEntry(RestrictionPredicate predicate)
 
 ## event.restrictItemStacks
 ```js
-ItemStacksRestrictionEntry restrictItemStacks(RestrictionDecider decider, ItemsContainer... items)
+ItemStacksRestrictionEntry restrictItemStacks(ItemRestrictionDecider decider, ItemsContainer... items)
 ```
 
 ## event.fluids
