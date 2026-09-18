@@ -37,7 +37,7 @@ Restrict items behind a predicate. Valid inputs for items are the same as for `e
 Other types in the inputs, like fluids, are ignored.
 
 ```js
-ItemsRestrictionSettings restrictItems(RestrictionPredicate predicate, ItemsContainer... items)
+ItemsRestrictionEntry restrictItems(RestrictionPredicate predicate, ItemsContainer... items)
 
 // Restrict stone and iron_ingot, water is ignored
 let entry = restrictItems(items("stone"), "iron_ingot", fluids("water"))
