@@ -103,3 +103,41 @@ Evaluates the configured `ItemRestrictionDecider`s in order, returns the first r
   else: <ItemStackRestrictionEntry>
 }
 ```
+
+# Examples
+```js
+let stone_age_entry = registerItemStackEntry(stone_age)
+let i_s_entry = registerItemStackEntry(iron_age.and(stone_age))
+restrictItemStacks({
+    type: "predicate",
+    condition: {
+    },
+    return: stone_age_entry
+}, "oak_log")
+restrictItemStacks({
+    type: "sequential",
+    values: [
+        {
+            type: "predicate",
+            condition: {
+                items: "#logs"
+            },
+            return: i_s_entry
+        }
+    ],
+    else: stone_age_entry
+}, ".minecraft:stick")
+restrictItemStacks({
+    type: "sequential",
+    values: [
+        {
+            type: "predicate",
+            condition: {
+                items: "#logs"
+            },
+            return: i_s_entry
+        }
+    ],
+    else: stone_age_entry
+}, items("@minecraft").except(items("oak_log")))
+```
