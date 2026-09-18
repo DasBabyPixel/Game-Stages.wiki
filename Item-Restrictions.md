@@ -70,6 +70,7 @@ entry.items() // returns ItemCollection
 Used to declare under which conditions an item should be restricted. 
 Allows for ItemStack-specific restrictions, instead of only Item-specific.
 `ItemStackRestrictionEntry` instances are acquired from `registerItemStackEntry(RestrictionPredicate)`
+An `ItemStackRestrictionEntry` can be directly used as an `ItemRestrictionDecider`.
 
 General Syntax:
 ```js
