@@ -62,6 +62,44 @@ entry.predicate() // returns RestrictionPredicate
 ## event.restrictItemStacks
 
 ```js
-ItemStacksRestrictionEntry restrictItemStacks(RestrictionDecider decider, ItemsContainer... items)
+ItemStacksRestrictionEntry restrictItemStacks(ItemRestrictionDecider decider, ItemsContainer... items)
 entry.items() // returns ItemCollection
+```
+
+# ItemRestrictionDecider
+Used to declare under which conditions an item should be restricted. 
+Allows for ItemStack-specific restrictions, instead of only Item-specific.
+`ItemStackRestrictionEntry` instances are acquired from `registerItemStackEntry(RestrictionPredicate)`
+
+General Syntax:
+```js
+{
+  type: "<some-type>",
+  <type-specific content>
+}
+```
+
+## predicate
+Tests the item for a predicate, if evaluated to true then return the configured restriction, return no restriction if false.
+More information on [ItemPredicate](https://minecraft.wiki/w/Predicate?oldid=2690766) at minecraft.wiki
+```js
+{
+  type: "predicate",
+  condition: <ItemPredicate>,
+  return: <ItemStackRestrictionEntry>
+}
+```
+
+## sequential
+Evaluates the configured `ItemRestrictionDecider`s in order, returns the first restriction it finds. If no restriction is found from the deciders in the `values` tag, then the restriction from `else` is returned. `else` is optional.
+```js
+{
+  type: "sequential",
+  values: [
+    <ItemRestrictionDecider>,
+    <ItemRestrictionDecider>,
+    ...
+  ],
+  else: <ItemStackRestrictionEntry>
+}
 ```
