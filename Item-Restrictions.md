@@ -1,6 +1,6 @@
 
 ## event.items
-Creates an `Collection` from the given inputs
+Creates a `Collection` from the given inputs
 ```js
 Collection items(ItemsContainer... inputs)
 
