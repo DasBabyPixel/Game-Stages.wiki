@@ -24,7 +24,7 @@ recipes("@minecraft")
 Restrict recipes behind a predicate. Valid inputs for recipes are the same as for `event.recipes`.
 Other types in the inputs, like items or fluids, are ignored
 ```js
-RecipeRestrictionEntry restrictRecipes(RestrictionPredicate predicate, RecipesContainer... recipes)
+RecipesRestrictionEntry restrictRecipes(RestrictionPredicate predicate, RecipesContainer... recipes)
 
 // Restrict oak_planks and spruce_planks, lava is ignored
 restrictRecipes(recipes("oak_planks"), "spruce_planks", fluids("lava"))
