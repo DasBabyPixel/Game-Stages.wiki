@@ -3,6 +3,8 @@
  - Use VSCode with the ProbeJS extension for autocomplete
  - All operations not documented here are considered internal. Sometimes auto-complete will expose some operations, do not use them.
  - Events can be destructured into their own methods using `destructurable`.
+ - The default `/reload` can be used to reload stages.
+ - The in-game command `/stages reload` can be used to reload both KubeJS server-scripts and reload stages without reloading all datapacks.
 This makes code and registration easier and more readable.
 
 ```js
@@ -36,7 +38,6 @@ const {
     restrictRecipes 
 } = destructurable(event)
 ```
-
 
 # StageEvents.serverRegister
 
