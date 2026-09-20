@@ -38,14 +38,14 @@ const {
 ```
 
 
-# StageEvents.register
+# StageEvents.serverRegister
 
-This is the main entrypoint where you are supposed to register stages.
+This is the main server entrypoint where you are supposed to register stages.
 
 Any operations on the `event` object are only valid within the event call. Storing the event object is not recommended and will result in undefined behavior or crashes. For complex projects it is strongly recommended to write helper functions in your KubeJS scripts.
 
 ```js
-StageEvents.register(event => {
+StageEvents.serverRegister(event => {
     const { mods, items, fluids, registerStage, restrictItems, restrictFluids } = destructurable(event);
 
     console.log("Event: register")
