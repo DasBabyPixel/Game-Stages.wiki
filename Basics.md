@@ -6,7 +6,7 @@
 This makes code and registration easier and more readable.
 
 ```js
-StageEvents.register(event => {
+StageEvents.serverRegister(event => {
     let logs_no_oak = event.items("#minecraft:logs").except(event.items("minecraft:oak_log"))
     let arrows = event.items("#minecraft:arrows")
     let axes = event.items("#minecraft:axes")
@@ -15,7 +15,7 @@ StageEvents.register(event => {
 ```
 becomes
 ```js
-StageEvents.register(event => {
+StageEvents.serverRegister(event => {
     const { items, fluids } = destructurable(event)
     let logs_no_oak = items("#minecraft:logs").except(items("minecraft:oak_log"))
     let arrows = items("#minecraft:arrows")
