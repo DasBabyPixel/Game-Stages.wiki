@@ -85,3 +85,35 @@ let combined = collection1.only(collection2, ...)
 // Filters collection1 to not contain elements in the argument collections
 let combined = collection1.except(collection2, ...)
 ```
+
+Collections can be filtered, which will make their type implicitly known. 
+Creating a specific type directly also makes the type known of course.
+When using ProbeJS the implicit types will automatically be recognized by autocomplete.
+```js
+let filteredItems = collection.filterType("item")
+// `except` and `only` allow shortcutting directly to instances of the content type. 
+// This eliminates unnecessary `items("oak_log")` calls
+filteredItems.except("oak_log")
+filteredItems.only("oak_log")
+
+// this fails. The passed is a recipe ID which can't be resolved to an item
+filteredItems.except("andesite_wall_from_andesite_stonecutting")
+
+// this again works and will just return filteredItems.
+// the recipe collection will be simply ignored in the `except` method because the types differ.
+filteredItems.except(recipes("andesite_wall_from_andesite_stonecutting"))
+
+
+// this filters all the items in the mods for items in the `minecraft:logs` tag.
+let manyMixedItems = items("@minecraft", "@create", "@exdeorum", "...")
+manyMixedItems.only("#minecraft:logs")
+
+// this does the same as above. The result from `mods` is a mixed type, so we need to filter
+mods("minecraft", "create", "exdeorum", "...").filterType("item").only("#minecraft:logs")
+
+// this is NOT the same as above. While the collection will contain the same content as above,
+// the returned type is a mixed collection and not implicitly known.
+// while technically possible to infer the type in this case, this is not supported yet.
+// to achieve the same result just append a `.filterType("item")` and you'll get a typed collection.
+mods("minecraft", "create", "exdeorum", "...").only(items("#minecraft:logs"))
+```
